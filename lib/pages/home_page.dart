@@ -1,4 +1,3 @@
-import 'dart:collection';
 
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
@@ -37,12 +36,13 @@ class _HomePageState extends State<HomePage> {
                 onDetect: (BarcodeCapture capture) {
                   final List<Barcode> barcodes = capture.barcodes;
                   for (final barcode in barcodes) {
-                    debugPrint(
-                      'Barcode found! Type: ${barcode.type}, Value: ${barcode.rawValue}',
-                    );
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text('Scanned: ${barcode.rawValue}')),
-                    );
+                    if (barcode.rawValue != null) {
+                      _setBarcode(barcode.rawValue!);
+                    } else {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text("No barcode found")),
+                      );
+                    }
                   }
                 },
               ),
@@ -51,10 +51,8 @@ class _HomePageState extends State<HomePage> {
             Text(_barcode),
             const SizedBox(height: 10),
             ElevatedButton(
-              onPressed: () {
-                _setBarcode("yello, malaka96");
-              },
-              child: Text("Save collectables"),
+              onPressed: (){},
+              child: Text("Send to computer"),
             ),
           ],
         ),
